@@ -75,14 +75,15 @@ i9-12900K (16 cores, 24 threads)
 ### Prerequisites
 
 ```bash
-# Install Rust nightly
-rustup default nightly
+# Install the pinned nightly (the one baremetal-abi/rust-toolchain.toml selects)
+rustup toolchain install nightly-2026-12-17 --profile minimal \
+  -c clippy -c rustfmt -c rust-src -c llvm-tools-preview
 
 # Add x86_64-unknown-none target
-rustup target add x86_64-unknown-none
+rustup target add x86_64-unknown-none --toolchain nightly-2026-12-17
 
-# Install bootimage tool
-cargo install bootimage
+# Install bootimage tool (pinned)
+cargo install --locked bootimage --version 0.10.5
 ```
 
 ### Build Commands
@@ -370,4 +371,4 @@ See the main [Silent-Breath-Online repository](../) for contribution guidelines.
 
 **ABI Version**: 0.1.0
 **Target CPU**: Intel Core i9-12900K (Alder Lake)
-**Rust Version**: nightly (1.94.0+)
+**Rust Version**: nightly-2026-12-17 (rustc 1.102.0-nightly), pinned in `rust-toolchain.toml`

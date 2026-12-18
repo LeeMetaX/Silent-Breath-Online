@@ -5,7 +5,7 @@ Thank you for considering contributing to this project! This document outlines t
 ## 🚀 Quick Start
 
 ### Prerequisites
-- Rust nightly toolchain (pinned via `rust-toolchain.toml`)
+- Rust 1.100.1 (pinned via `rust-toolchain.toml`); `baremetal-abi/` pins its own dated nightly in `baremetal-abi/rust-toolchain.toml`
 - Git
 - Familiarity with bare-metal Rust programming
 
@@ -15,7 +15,9 @@ Thank you for considering contributing to this project! This document outlines t
 git clone https://github.com/LeeMetaX/Silent-Breath-Online.git
 cd Silent-Breath-Online
 
-# Install Rust nightly (automatic via rust-toolchain.toml)
+# Install the pinned toolchain from rust-toolchain.toml
+# (rustup 1.28+ no longer installs it automatically)
+rustup toolchain install
 rustup show
 
 # Run tests to verify setup

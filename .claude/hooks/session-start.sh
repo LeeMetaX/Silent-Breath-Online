@@ -1,7 +1,10 @@
 #!/bin/bash
 # SessionStart hook for Claude Code on the web.
-# Prepares the Rust nightly toolchain so `cargo check`, `cargo test --lib`,
-# clippy and rustfmt work out of the box for the silent-breath-mmio crate.
+# Installs the pinned Rust toolchains so `cargo check`, `cargo test --lib`,
+# clippy and rustfmt work out of the box:
+#   - rust-toolchain.toml               : root crate (silent-breath-mmio), pinned stable
+#   - baremetal-abi/rust-toolchain.toml : baremetal-abi, pinned dated nightly
+# The version numbers live only in those two files; this script reads them.
 set -euo pipefail
 
 # Only run in the remote (web) environment; local machines already have a setup.
@@ -11,20 +14,34 @@ fi
 
 cd "$CLAUDE_PROJECT_DIR"
 
-# rust-toolchain.toml pins nightly; make sure it is installed and is the
-# active default, then add the components the project needs:
-#   - clippy / rustfmt : linting and formatting (used in validation)
-#   - rust-src         : required by baremetal-abi's build-std (.cargo/config.toml)
-rustup toolchain install nightly --profile minimal --no-self-update
-rustup default nightly
-rustup component add clippy rustfmt rust-src
+channel() { sed -n 's/^channel *= *"\(.*\)"/\1/p' "$1"; }
+ROOT_TC=$(channel rust-toolchain.toml)
+ABI_TC=$(channel baremetal-abi/rust-toolchain.toml)
 
-# Pre-download crate dependencies so the first build is offline-fast.
-cargo fetch --locked 2>/dev/null || cargo fetch
+# rustup 1.28+ no longer installs the toolchain named in rust-toolchain.toml by
+# itself. `toolchain install` with no argument installs the active toolchain of
+# the current directory, with the profile and components that file lists
+# (clippy/rustfmt for the root; clippy, rustfmt, rust-src and llvm-tools-preview
+# for baremetal-abi, whose build-std needs rust-src).
+rustup toolchain install --no-self-update
+(cd baremetal-abi && rustup toolchain install --no-self-update)
 
-# Warm the build cache for the root crate (mirrors CI: `cargo check --all-targets`).
+# Make the root pin the default so `cargo` also works outside the repository.
+rustup default "$ROOT_TC"
+
+# Pre-download crate dependencies, exactly as recorded in the committed Cargo.lock.
+# baremetal-abi is not fetched here: its .cargo/config.toml selects a .json
+# target spec, which cargo only accepts together with -Zjson-target-spec.
+cargo fetch --locked
+
+# Warm the build cache for the root crate (mirrors CI: `cargo check --all-targets --locked`).
 # The container filesystem is cached after the hook completes, so this makes the
 # first in-session `cargo test` / `cargo clippy` near-instant.
-cargo check --all-targets
+cargo check --all-targets --locked
 
-echo "session-start: Rust nightly toolchain + components ready."
+# bootimage is the runner named in baremetal-abi/.cargo/config.toml. Pinned and
+# --locked; a failure here only warns, so it cannot stop the session from starting.
+cargo "+$ROOT_TC" install --locked bootimage --version 0.10.5 \
+  || echo "session-start: warning: bootimage 0.10.5 was not installed" >&2
+
+echo "session-start: Rust $ROOT_TC (root) and $ABI_TC (baremetal-abi) ready."
