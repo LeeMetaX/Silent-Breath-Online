@@ -2,6 +2,8 @@
 name = "i9-12900k-baremetal-abi"
 version = "0.1.0"
 edition = "2021"
+rust-version = "1.101"
+resolver = "3"
 
 [dependencies]
 # Use the existing Silent-Breath-Online cache coherency system

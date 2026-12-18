@@ -140,6 +140,5 @@ vite.config.ts.timestamp-*
 
 # Rust build artifacts
 /target/
-Cargo.lock
 **/*.rs.bk
 *.pdb
