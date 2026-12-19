@@ -29,10 +29,12 @@ rustup toolchain install --no-self-update
 # Make the root pin the default so `cargo` also works outside the repository.
 rustup default "$ROOT_TC"
 
-# Pre-download crate dependencies, exactly as recorded in the committed Cargo.lock.
-# baremetal-abi is not fetched here: its .cargo/config.toml selects a .json
-# target spec, which cargo only accepts together with -Zjson-target-spec.
+# Pre-download crate dependencies, exactly as recorded in the committed Cargo.lock files.
 cargo fetch --locked
+# baremetal-abi: its .cargo/config.toml enables -Zjson-target-spec, which cargo needs for the
+# .json target spec. A failure only warns; the dependencies are then fetched on the first build.
+(cd baremetal-abi && cargo fetch --locked) \
+  || echo "session-start: warning: baremetal-abi dependencies were not pre-fetched" >&2
 
 # Warm the build cache for the root crate (mirrors CI: `cargo check --all-targets --locked`).
 # The container filesystem is cached after the hook completes, so this makes the
