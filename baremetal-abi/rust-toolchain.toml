@@ -1,0 +1,7 @@
+# baremetal-abi: pinned dated nightly. The crate uses #![feature(abi_x86_interrupt)] and
+# #![feature(naked_functions)], plus [unstable] build-std in .cargo/config.toml; stable rejects all three.
+# The closest rust-toolchain.toml wins, so this file overrides the one at the repository root.
+[toolchain]
+channel = "nightly-2026-12-17"
+profile = "minimal"
+components = ["clippy", "rustfmt", "rust-src", "llvm-tools-preview"]

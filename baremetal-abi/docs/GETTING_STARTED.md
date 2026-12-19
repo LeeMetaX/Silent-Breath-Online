@@ -22,15 +22,16 @@ This guide will help you build and run your custom ABI on the Intel Core i9-1290
 ### Software Requirements
 
 ```bash
-# 1. Install Rust nightly
+# 1. Install rustup, then the pinned nightly (the one baremetal-abi/rust-toolchain.toml selects)
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
-rustup default nightly
+rustup toolchain install nightly-2026-12-17 --profile minimal \
+  -c clippy -c rustfmt -c rust-src -c llvm-tools-preview
 
 # 2. Add bare-metal target
-rustup target add x86_64-unknown-none
+rustup target add x86_64-unknown-none --toolchain nightly-2026-12-17
 
-# 3. Install bootimage tool
-cargo install bootimage
+# 3. Install bootimage tool (pinned)
+cargo install --locked bootimage --version 0.10.5
 
 # 4. Install QEMU (for testing)
 # Ubuntu/Debian:
@@ -102,8 +103,8 @@ cargo build --release --target x86_64-i9-12900k.json
 ### Step 4: Create Bootable Image
 
 ```bash
-# Install bootimage if you haven't already
-cargo install bootimage
+# Install bootimage if you haven't already (pinned)
+cargo install --locked bootimage --version 0.10.5
 
 # Create bootable disk image
 cargo bootimage --target x86_64-i9-12900k.json --release
@@ -402,11 +403,12 @@ ls /usr/share/edk2-ovmf/x64/OVMF.fd
 
 **Solution:**
 ```bash
-# Ensure nightly toolchain
-rustup default nightly
+# Ensure the pinned nightly toolchain and its components are installed
+rustup toolchain install nightly-2026-12-17 --profile minimal \
+  -c clippy -c rustfmt -c rust-src -c llvm-tools-preview
 
 # Add target
-rustup target add x86_64-unknown-none
+rustup target add x86_64-unknown-none --toolchain nightly-2026-12-17
 
 # Clean and rebuild
 cargo clean

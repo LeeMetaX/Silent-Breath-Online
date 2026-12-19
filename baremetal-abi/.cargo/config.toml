@@ -5,5 +5,7 @@ target = "x86_64-i9-12900k.json"
 runner = "bootimage runner"
 
 [unstable]
+# cargo only accepts a .json target spec ([build] target above) together with this flag.
+json-target-spec = true
 build-std = ["core", "compiler_builtins", "alloc"]
 build-std-features = ["compiler-builtins-mem"]

@@ -9,7 +9,7 @@ Add these badges to the top of your README.md:
 [![PR Checks](https://github.com/LeeMetaX/Silent-Breath-Online/actions/workflows/pr-checks.yml/badge.svg)](https://github.com/LeeMetaX/Silent-Breath-Online/actions/workflows/pr-checks.yml)
 ![Tests](https://img.shields.io/badge/tests-175%20passing-brightgreen)
 ![Coverage](https://img.shields.io/badge/coverage-11%2F11%20modules-brightgreen)
-![Rust](https://img.shields.io/badge/rust-nightly-orange)
+![Rust](https://img.shields.io/badge/rust-1.100.1-orange)
 ![Platform](https://img.shields.io/badge/platform-linux%20%7C%20macos%20%7C%20windows-blue)
 ```
 
@@ -22,7 +22,7 @@ Add these badges to the top of your README.md:
 ### Project Metrics
 - 🧪 **Tests**: 175 tests passing
 - 📦 **Coverage**: 11/11 modules (100%)
-- 🦀 **Rust**: Nightly toolchain
+- 🦀 **Rust**: 1.100.1 (pinned in rust-toolchain.toml)
 - 🖥️ **Platform**: Linux, macOS, Windows
 
 ## Custom Badges

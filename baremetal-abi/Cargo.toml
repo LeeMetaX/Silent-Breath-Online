@@ -2,6 +2,8 @@
 name = "i9-12900k-baremetal-abi"
 version = "0.1.0"
 edition = "2021"
+rust-version = "1.101"
+resolver = "3"
 
 [dependencies]
 # Use the existing Silent-Breath-Online cache coherency system
@@ -10,8 +12,9 @@ silent-breath-mmio = { path = ".." }
 # Bare-metal x86-64 support
 x86_64 = { version = "0.15", default-features = false, features = ["instructions", "abi_x86_interrupt"] }
 
-# Bootloader (used by bootimage tool)
-bootloader = "0.11"
+# The kernel only needs the boot-info types. The `bootloader` crate itself (0.11) is a
+# host-side tool that builds boot images and needs std, so it cannot be a dependency of a
+# crate that is built for the bare-metal target.
 bootloader_api = "0.11"
 
 [profile.dev]

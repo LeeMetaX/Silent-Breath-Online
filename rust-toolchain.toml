@@ -1,2 +1,6 @@
+# Root crate (silent-breath-mmio): pinned to the newest stable at the time of pinning.
+# baremetal-abi has its own pin in baremetal-abi/rust-toolchain.toml (it needs nightly features).
 [toolchain]
-channel = "nightly"
+channel = "1.100.1"
+profile = "minimal"
+components = ["clippy", "rustfmt"]

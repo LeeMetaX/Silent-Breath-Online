@@ -268,7 +268,7 @@ pub struct ExceptionStackFrame {
 
 ## 11. Toolchain Support
 
-**Compiler:** rustc 1.94.0-nightly+ with target `x86_64-i9-12900k`
+**Compiler:** rustc 1.102.0-nightly (nightly-2026-12-17, pinned in `baremetal-abi/rust-toolchain.toml`) with target `x86_64-i9-12900k`
 **Linker:** LLD (LLVM linker)
 **Object Format:** ELF64
 **Boot Protocol:** UEFI or Multiboot2
